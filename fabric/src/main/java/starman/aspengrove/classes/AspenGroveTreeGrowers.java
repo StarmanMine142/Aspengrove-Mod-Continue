@@ -17,13 +17,11 @@ public class AspenGroveTreeGrowers {
             ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(AspenGrove.MOD_ID, "aspen"));
 
     public static final TreeGrower ASPEN = new TreeGrower(
-            "aspen",
             WeightedList.of(AspenGroveTreeGrowers.ASPEN_SELECTOR),
             WeightedList.of(),
             WeightedList.of(),
             AspenGroveTreeGrowers.ASPEN_SELECTOR
     );
-
 
     public static final ResourceKey<Feature> HUGE_ORANGE_MUSHROOM_SELECTOR =
             ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath(AspenGrove.MOD_ID, "huge_orange_mushroom"));

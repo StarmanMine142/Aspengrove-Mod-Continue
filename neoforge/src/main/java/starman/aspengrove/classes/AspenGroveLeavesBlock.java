@@ -8,9 +8,11 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.*;
 
+import java.util.Optional;
+
 public class AspenGroveLeavesBlock extends LeavesBlock {
 
-    public AspenGroveLeavesBlock(AmbientLeavesBlockSoundPlayer soundPlayer, BlockBehaviour.Properties properties) {
+    public AspenGroveLeavesBlock(Optional<AmbientLeavesBlockSoundPlayer> soundPlayer, BlockBehaviour.Properties properties) {
         super(soundPlayer, properties);
     }
 

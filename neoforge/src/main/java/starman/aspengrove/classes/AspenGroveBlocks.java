@@ -135,7 +135,7 @@ public class AspenGroveBlocks {
 
     public static final DeferredBlock<ButtonBlock> ASPEN_BUTTON = register(
             "aspen_button",
-            (settings) -> new ButtonBlock(BlockSetType.OAK, 30, settings),
+            (settings) -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 30, settings),
             () -> BlockBehaviour.Properties
                     .ofFullCopy(AspenGroveBlocks.ASPEN_PLANKS.get())
                     .noCollision()
@@ -144,7 +144,7 @@ public class AspenGroveBlocks {
 
     public static final DeferredBlock<DoorBlock> ASPEN_DOOR = register(
             "aspen_door",
-            (settings) -> new DoorBlock(BlockSetType.OAK, settings),
+            (settings) -> new DoorBlock(BlockSetType.DEFAULT_WOOD, settings),
             () -> BlockBehaviour.Properties
                     .ofFullCopy(AspenGroveBlocks.ASPEN_PLANKS.get())
                     .isSuffocating((state, world, pos) -> false)
@@ -154,7 +154,7 @@ public class AspenGroveBlocks {
 
     public static final DeferredBlock<TrapDoorBlock> ASPEN_TRAPDOOR = register(
             "aspen_trapdoor",
-            (settings) -> new TrapDoorBlock(BlockSetType.OAK, settings),
+            (settings) -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD, settings),
             () -> BlockBehaviour.Properties
                     .ofFullCopy(AspenGroveBlocks.ASPEN_PLANKS.get())
                     .isSuffocating((state, world, pos) -> false)
@@ -216,7 +216,7 @@ public class AspenGroveBlocks {
 
     public static final DeferredBlock<AspenGroveLeavesBlock> ASPEN_LEAVES = register(
             "aspen_leaves",
-            (properties) -> new AspenGroveLeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties),
+            (properties) -> new AspenGroveLeavesBlock(Optional.empty(), properties),
             () -> BlockBehaviour.Properties.of()
                     .mapColor(AspenGroveColors.ASPEN_LEAVES)
                     .sound(SoundType.GRASS)
