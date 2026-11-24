@@ -6,14 +6,17 @@ import java.util.function.*;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+import net.minecraft.world.item.component.TypedEntityData;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.resources.*;
 import net.minecraft.world.item.*;
 
 public class AspenGroveItems {
-    public static final Item ASPEN_BOAT = register("aspen_boat", properties -> new BoatItem(AspenGroveEntities.ASPEN_BOAT, properties.stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS)));
-    public static final Item ASPEN_CHEST_BOAT = register("aspen_chest_boat", properties -> new BoatItem(AspenGroveEntities.ASPEN_CHEST_BOAT, properties.stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS)));
+    public static final Item ASPEN_BOAT = register("aspen_boat", properties -> new BoatItem(properties.stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).component(DataComponents.ENTITY_DATA, TypedEntityData.of(AspenGroveEntities.ASPEN_BOAT, new CompoundTag()))));
+    public static final Item ASPEN_CHEST_BOAT = register("aspen_chest_boat", properties -> new BoatItem(properties.stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).component(DataComponents.ENTITY_DATA, TypedEntityData.of(AspenGroveEntities.ASPEN_CHEST_BOAT, new CompoundTag()))));
     public static final Item BOUQUET = register("bouquet", properties -> new Item(properties.stacksTo(16).compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
 
     public static final Item ASPEN_LOG_ITEM = register("aspen_log", properties -> new BlockItem(AspenGroveBlocks.ASPEN_LOG, properties.useBlockDescriptionPrefix().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS).stacksTo(64)));

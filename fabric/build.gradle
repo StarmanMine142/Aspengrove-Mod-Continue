@@ -36,12 +36,7 @@ processResources {
 }
 
 loom {
-    accessWidenerPath = file("src/main/resources/${mod_id}.accesswidener")
-    runs {
-        client {
-            property "devauth.enabled", "true"
-        }
-    }
+    accessWidenerPath = file("src/main/resources/${mod_id}.classtweaker")
 }
 
 dependencies {
@@ -50,6 +45,4 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 
     implementation "com.terraformersmc:biolith-fabric:${biolith_version}"
-
-    implementation "maven.modrinth:AHiIR2bn:y2e1prX5"
 }
