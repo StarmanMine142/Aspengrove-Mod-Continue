@@ -58,7 +58,7 @@ public class AspenGroveItems {
             blockItem.registerBlocks(Item.BY_BLOCK, item);
         }
 
-        return (Item)Registry.register(BuiltInRegistries.ITEM, id, item);
+        return Registry.register(BuiltInRegistries.ITEM, id, item);
     }
 
     private static Item register(String name, Function<Item.Properties, Item> factory) {

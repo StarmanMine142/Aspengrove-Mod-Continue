@@ -2,8 +2,11 @@ package starman.aspengrove.classes;
 
 import starman.aspengrove.AspenGrove;
 
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
+import java.util.HashSet;
+import java.util.Optional;
 import java.util.function.Function;
-import java.util.function.Supplier;
 import java.lang.reflect.Field;
 import java.util.Set;
 
@@ -283,14 +286,14 @@ public class AspenGroveBlocks {
                     .mapColor(MapColor.COLOR_ORANGE)
     );
 
-    public static void addToBlockEntityTypes() {
+    private static void addToBlockEntityTypes() {
         try {
             Field targetField = null;
             for (Field field : BlockEntityType.class.getDeclaredFields()) {
                 if (Set.class.isAssignableFrom(field.getType())) {
-                    java.lang.reflect.Type genericType = field.getGenericType();
-                    if (genericType instanceof java.lang.reflect.ParameterizedType pt) {
-                        java.lang.reflect.Type[] actualTypes = pt.getActualTypeArguments();
+                    Type genericType = field.getGenericType();
+                    if (genericType instanceof ParameterizedType pt) {
+                        Type[] actualTypes = pt.getActualTypeArguments();
                         if (actualTypes.length == 1 && actualTypes[0] == Block.class) {
                             targetField = field;
                             break;
@@ -299,51 +302,48 @@ public class AspenGroveBlocks {
                 }
             }
             if (targetField == null) {
-                System.err.println("[AspenGrove] CRITICAL: Could not find Set<Block> field in BlockEntityType");
+                AspenGrove.LOGGER.error("Couldn't find Set<Block> field in BlockEntityType");
                 return;
             }
             targetField.setAccessible(true);
             Set<Block> signBlocks = (Set<Block>) targetField.get(BlockEntityTypes.SIGN);
-            boolean modified = false;
+            boolean modified;
             try {
-                modified = signBlocks.add(ASPEN_SIGN.get()) | signBlocks.add(ASPEN_WALL_SIGN.get());
+                modified = signBlocks.add(ASPEN_SIGN) | signBlocks.add(ASPEN_WALL_SIGN);
             } catch (UnsupportedOperationException e) {
-
-                Set<Block> newSignBlocks = new java.util.HashSet<>(signBlocks);
-                newSignBlocks.add(ASPEN_SIGN.get());
-                newSignBlocks.add(ASPEN_WALL_SIGN.get());
+                Set<Block> newSignBlocks = new HashSet<>(signBlocks);
+                newSignBlocks.add(ASPEN_SIGN);
+                newSignBlocks.add(ASPEN_WALL_SIGN);
                 targetField.set(BlockEntityTypes.SIGN, newSignBlocks);
                 modified = true;
             }
             if (modified) {
-                System.out.println("[AspenGrove] Successfully added signs to BlockEntityType.SIGN");
+                AspenGrove.LOGGER.info("Successfully added signs to BlockEntityType.SIGN");
             }
             Set<Block> hangingSignBlocks = (Set<Block>) targetField.get(BlockEntityTypes.HANGING_SIGN);
-            modified = false;
             try {
-                modified = hangingSignBlocks.add(ASPEN_HANGING_SIGN.get()) | hangingSignBlocks.add(ASPEN_WALL_HANGING_SIGN.get());
+                modified = hangingSignBlocks.add(ASPEN_HANGING_SIGN) | hangingSignBlocks.add(ASPEN_WALL_HANGING_SIGN);
             } catch (UnsupportedOperationException e) {
-                Set<Block> newHangingSignBlocks = new java.util.HashSet<>(hangingSignBlocks);
-                newHangingSignBlocks.add(ASPEN_HANGING_SIGN.get());
-                newHangingSignBlocks.add(ASPEN_WALL_HANGING_SIGN.get());
+                Set<Block> newHangingSignBlocks = new HashSet<>(hangingSignBlocks);
+                newHangingSignBlocks.add(ASPEN_HANGING_SIGN);
+                newHangingSignBlocks.add(ASPEN_WALL_HANGING_SIGN);
                 targetField.set(BlockEntityTypes.HANGING_SIGN, newHangingSignBlocks);
                 modified = true;
             }
             if (modified) {
-                System.out.println("[AspenGrove] Successfully added hanging signs to BlockEntityType.HANGING_SIGN");
+                AspenGrove.LOGGER.info("Successfully added hanging signs to BlockEntityType.HANGING_SIGN");
             }
             Set<Block> shelfBlocks = (Set<Block>) targetField.get(BlockEntityTypes.SHELF);
-            modified = false;
             try {
-                modified = shelfBlocks.add(ASPEN_SHELF.get());
+                modified = shelfBlocks.add(ASPEN_SHELF);
             } catch (UnsupportedOperationException e) {
-                Set<Block> newShelfBlocks = new java.util.HashSet<>(shelfBlocks);
-                newShelfBlocks.add(ASPEN_SHELF.get());
+                Set<Block> newShelfBlocks = new HashSet<>(shelfBlocks);
+                newShelfBlocks.add(ASPEN_SHELF);
                 targetField.set(BlockEntityTypes.SHELF, newShelfBlocks);
                 modified = true;
             }
             if (modified) {
-                System.out.println("[AspenGrove] Successfully added shelves to BlockEntityType.SHELF");
+                AspenGrove.LOGGER.info("Successfully added shelves to BlockEntityType.SHELF");
             }
         } catch (Exception e) {
             e.printStackTrace();

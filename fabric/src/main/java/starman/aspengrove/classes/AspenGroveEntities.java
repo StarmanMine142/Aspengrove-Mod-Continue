@@ -4,6 +4,8 @@ import starman.aspengrove.AspenGrove;
 
 import java.util.function.Supplier;
 
+import org.jetbrains.annotations.NotNull;
+
 import net.minecraft.core.Registry;
 import net.minecraft.world.item.Item;
 import net.minecraft.core.registries.*;
@@ -12,7 +14,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.vehicle.boat.*;
 
 public class AspenGroveEntities {
-    public static final EntityType<Boat> ASPEN_BOAT = register(
+    public static final EntityType<@NotNull Boat> ASPEN_BOAT = register(
             "aspen_boat",
             EntityType.Builder.<Boat>of(boatFactory(() -> AspenGroveItems.ASPEN_BOAT), MobCategory.MISC)
                     .sized(1.375F, 0.5625F)
@@ -20,7 +22,7 @@ public class AspenGroveEntities {
                     .clientTrackingRange(10)
     );
 
-    public static final EntityType<ChestBoat> ASPEN_CHEST_BOAT = register(
+    public static final EntityType<@NotNull ChestBoat> ASPEN_CHEST_BOAT = register(
             "aspen_chest_boat",
             EntityType.Builder.<ChestBoat>of(chestBoatFactory(() -> AspenGroveItems.ASPEN_CHEST_BOAT), MobCategory.MISC)
                     .sized(1.375F, 0.5625F)
@@ -35,11 +37,11 @@ public class AspenGroveEntities {
         return Registry.register(BuiltInRegistries.ENTITY_TYPE, id, type);
     }
 
-    private static EntityType.EntityFactory<Boat> boatFactory(Supplier<Item> droppedItem) {
+    private static EntityType.EntityFactory<@NotNull Boat> boatFactory(Supplier<Item> droppedItem) {
         return (type, world) -> new Boat(type, world, droppedItem);
     }
 
-    private static EntityType.EntityFactory<ChestBoat> chestBoatFactory(Supplier<Item> droppedItem) {
+    private static EntityType.EntityFactory<@NotNull ChestBoat> chestBoatFactory(Supplier<Item> droppedItem) {
         return (type, world) -> new ChestBoat(type, world, droppedItem);
     }
 

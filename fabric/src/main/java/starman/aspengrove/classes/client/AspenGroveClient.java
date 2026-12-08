@@ -9,9 +9,9 @@ import net.fabricmc.api.*;
 import net.fabricmc.fabric.api.client.rendering.v1.*;
 
 import net.minecraft.client.color.block.BlockTintSources;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.object.boat.BoatModel;
-import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.resources.Identifier;
 
@@ -46,5 +46,7 @@ public class AspenGroveClient implements ClientModInitializer {
                 AspenGroveEntities.ASPEN_CHEST_BOAT,
                 context -> new AspenBoatRenderer(context, ASPEN_CHEST_BOAT, "aspen", true)
         );
+
+        AspenGrove.LOGGER.info("Aspen Grove Client Initialized!");
     }
 }

@@ -7,7 +7,6 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.client.renderer.entity.*;
 
-
 public class AspenBoatRenderer extends BoatRenderer {
     private final Identifier customTexture;
 

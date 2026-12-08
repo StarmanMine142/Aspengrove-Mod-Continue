@@ -27,7 +27,7 @@ public class AspenGroveMushroomBlock extends MushroomBlock {
             return false;
         } else {
             level.removeBlock(pos, false);
-            if (((Feature)((Holder)featureHolder.get()).value()).place(level, level.getChunkSource().getGenerator(), random, pos)) {
+            if (((Feature)((Holder<?>)featureHolder.get()).value()).place(level, level.getChunkSource().getGenerator(), random, pos)) {
                 return true;
             } else {
                 level.setBlockAndUpdate(pos, state);
@@ -41,7 +41,7 @@ public class AspenGroveMushroomBlock extends MushroomBlock {
         if (level instanceof ServerLevel serverLevel) {
             Optional<? extends Holder<Feature>> featureHolder = serverLevel.registryAccess().lookupOrThrow(Registries.FEATURE).get(this.feature);
             if (featureHolder.isPresent()) {
-                Feature feature = (Feature)((Holder)featureHolder.get()).value();
+                Feature feature = (Feature)((Holder<?>)featureHolder.get()).value();
                 if (feature instanceof AbstractHugeMushroomFeature mushroomFeature) {
                     int minHeight = 4 + mushroomFeature.foliageRadius();
                     return level.isInsideBuildHeight(pos.above(minHeight));
