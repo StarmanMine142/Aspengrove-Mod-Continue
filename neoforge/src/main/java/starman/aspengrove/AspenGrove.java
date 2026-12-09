@@ -35,7 +35,6 @@ public class AspenGrove {
     private void commonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             AspenGroveBiomes.initialize();
-            AspenGroveBlocks.addToBlockEntityTypes();
             LOGGER.info("Aspen Grove Initialized!");
         });
     }

@@ -9,6 +9,7 @@ import java.util.Optional;
 import java.util.function.Function;
 import java.lang.reflect.Field;
 import java.util.Set;
+import java.util.function.Supplier;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -16,8 +17,8 @@ import net.neoforged.neoforge.registries.*;
 
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.core.registries.*;
@@ -25,13 +26,13 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.properties.*;
 
-@SuppressWarnings("null")
 public class AspenGroveBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(AspenGrove.MOD_ID);
 
     public static void initialize(IEventBus bus) {
         BLOCKS.register(bus);
         bus.addListener(FMLCommonSetupEvent.class, e -> addToBlockEntityTypes());
+        addToBlockEntityTypes();
     }
 
     private static <B extends Block> DeferredBlock<B> register(String name, Function<BlockBehaviour.Properties, ? extends B> blockFactory, Supplier<BlockBehaviour.Properties> settings) {
@@ -48,7 +49,7 @@ public class AspenGroveBlocks {
             RotatedPillarBlock::new,
             () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.SAND)
-                    .sound(SoundType.WOOD)
+                    .sound(BlockSoundSets.WOOD)
                     .strength(2.0F)
                     .ignitedByLava()
                     .instrument(NoteBlockInstrument.BASS)
@@ -59,7 +60,7 @@ public class AspenGroveBlocks {
             RotatedPillarBlock::new,
             () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.SAND)
-                    .sound(SoundType.WOOD)
+                    .sound(BlockSoundSets.WOOD)
                     .strength(2.0F)
                     .ignitedByLava()
                     .instrument(NoteBlockInstrument.BASS)
@@ -70,7 +71,7 @@ public class AspenGroveBlocks {
             RotatedPillarBlock::new,
             () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.SAND)
-                    .sound(SoundType.WOOD)
+                    .sound(BlockSoundSets.WOOD)
                     .strength(2.0F)
                     .ignitedByLava()
                     .instrument(NoteBlockInstrument.BASS)
@@ -81,7 +82,7 @@ public class AspenGroveBlocks {
             RotatedPillarBlock::new,
             () -> BlockBehaviour.Properties.of()
                     .mapColor(MapColor.SAND)
-                    .sound(SoundType.WOOD)
+                    .sound(BlockSoundSets.WOOD)
                     .strength(2.0F)
                     .ignitedByLava()
                     .instrument(NoteBlockInstrument.BASS)
@@ -92,7 +93,7 @@ public class AspenGroveBlocks {
             Block::new,
             () -> BlockBehaviour.Properties.of()
                     .mapColor(AspenGroveColors.ASPEN_PLANKS)
-                    .sound(SoundType.WOOD)
+                    .sound(BlockSoundSets.WOOD)
                     .strength(2.0F)
                     .ignitedByLava()
                     .instrument(NoteBlockInstrument.BASS)
@@ -214,7 +215,7 @@ public class AspenGroveBlocks {
             ShelfBlock::new,
             () -> BlockBehaviour.Properties
                     .ofFullCopy(AspenGroveBlocks.ASPEN_PLANKS.get())
-                    .sound(SoundType.SHELF)
+                    .sound(BlockSoundSets.SHELF)
     );
 
     public static final DeferredBlock<AspenGroveLeavesBlock> ASPEN_LEAVES = register(
@@ -222,7 +223,7 @@ public class AspenGroveBlocks {
             (properties) -> new AspenGroveLeavesBlock(Optional.empty(), properties),
             () -> BlockBehaviour.Properties.of()
                     .mapColor(AspenGroveColors.ASPEN_LEAVES)
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .strength(0.2f)
                     .isSuffocating((state, world, pos) -> false)
                     .isViewBlocking((state, world, pos, aabb) -> false)
@@ -239,7 +240,7 @@ public class AspenGroveBlocks {
                     .noCollision()
                     .randomTicks()
                     .instabreak()
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .noOcclusion()
                     .ignitedByLava()
     );
@@ -286,7 +287,7 @@ public class AspenGroveBlocks {
                     .mapColor(MapColor.COLOR_ORANGE)
     );
 
-    private static void addToBlockEntityTypes() {
+    public static void addToBlockEntityTypes() {
         try {
             Field targetField = null;
             for (Field field : BlockEntityType.class.getDeclaredFields()) {
@@ -309,11 +310,11 @@ public class AspenGroveBlocks {
             Set<Block> signBlocks = (Set<Block>) targetField.get(BlockEntityTypes.SIGN);
             boolean modified;
             try {
-                modified = signBlocks.add(ASPEN_SIGN) | signBlocks.add(ASPEN_WALL_SIGN);
+                modified = signBlocks.add(ASPEN_SIGN.get()) | signBlocks.add(ASPEN_WALL_SIGN.get());
             } catch (UnsupportedOperationException e) {
                 Set<Block> newSignBlocks = new HashSet<>(signBlocks);
-                newSignBlocks.add(ASPEN_SIGN);
-                newSignBlocks.add(ASPEN_WALL_SIGN);
+                newSignBlocks.add(ASPEN_SIGN.get());
+                newSignBlocks.add(ASPEN_WALL_SIGN.get());
                 targetField.set(BlockEntityTypes.SIGN, newSignBlocks);
                 modified = true;
             }
@@ -322,11 +323,11 @@ public class AspenGroveBlocks {
             }
             Set<Block> hangingSignBlocks = (Set<Block>) targetField.get(BlockEntityTypes.HANGING_SIGN);
             try {
-                modified = hangingSignBlocks.add(ASPEN_HANGING_SIGN) | hangingSignBlocks.add(ASPEN_WALL_HANGING_SIGN);
+                modified = hangingSignBlocks.add(ASPEN_HANGING_SIGN.get()) | hangingSignBlocks.add(ASPEN_WALL_HANGING_SIGN.get());
             } catch (UnsupportedOperationException e) {
                 Set<Block> newHangingSignBlocks = new HashSet<>(hangingSignBlocks);
-                newHangingSignBlocks.add(ASPEN_HANGING_SIGN);
-                newHangingSignBlocks.add(ASPEN_WALL_HANGING_SIGN);
+                newHangingSignBlocks.add(ASPEN_HANGING_SIGN.get());
+                newHangingSignBlocks.add(ASPEN_WALL_HANGING_SIGN.get());
                 targetField.set(BlockEntityTypes.HANGING_SIGN, newHangingSignBlocks);
                 modified = true;
             }
@@ -335,10 +336,10 @@ public class AspenGroveBlocks {
             }
             Set<Block> shelfBlocks = (Set<Block>) targetField.get(BlockEntityTypes.SHELF);
             try {
-                modified = shelfBlocks.add(ASPEN_SHELF);
+                modified = shelfBlocks.add(ASPEN_SHELF.get());
             } catch (UnsupportedOperationException e) {
                 Set<Block> newShelfBlocks = new HashSet<>(shelfBlocks);
-                newShelfBlocks.add(ASPEN_SHELF);
+                newShelfBlocks.add(ASPEN_SHELF.get());
                 targetField.set(BlockEntityTypes.SHELF, newShelfBlocks);
                 modified = true;
             }

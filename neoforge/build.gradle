@@ -1,5 +1,5 @@
 plugins {
-    id "net.neoforged.moddev" version "2.0.141"
+    id "net.neoforged.moddev" version "${moddev_version}"
 }
 
 base {
@@ -7,6 +7,10 @@ base {
 }
 
 version = mod_version_neoforge
+
+repositories {
+    maven {url = "https://libraries.minecraft.net/"}
+}
 
 def resourceTargets = [
         "mod_id": mod_id,
@@ -57,5 +61,5 @@ neoForge {
 dependencies {
     implementation project(":common")
 
-    implementation "com.terraformersmc:biolith-neoforge:${biolith_version}"
+//    implementation "com.terraformersmc:biolith-neoforge:${biolith_version}"
 }

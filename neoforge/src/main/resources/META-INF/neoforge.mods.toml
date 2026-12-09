@@ -28,12 +28,12 @@ versionRange = "[${neoforge_loader_version},)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.${mod_id}]]
-modId = "biolith"
-type = "required"
-versionRange = "*"
-ordering = "BEFORE"
-side = "BOTH"
+#[[dependencies.${mod_id}]]
+#modId = "biolith"
+#type = "required"
+#versionRange = "*"
+#ordering = "BEFORE"
+#side = "BOTH"
 
 [[accessTransformers]]
 file="META-INF/accesstransformer.cfg"

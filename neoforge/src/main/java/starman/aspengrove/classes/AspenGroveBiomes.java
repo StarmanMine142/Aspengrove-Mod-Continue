@@ -2,7 +2,7 @@ package starman.aspengrove.classes;
 
 import starman.aspengrove.AspenGrove;
 
-import com.terraformersmc.biolith.api.biome.BiomePlacement;
+//import com.terraformersmc.biolith.api.biome.BiomePlacement;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.*;
@@ -25,6 +25,6 @@ public class AspenGroveBiomes {
                 0L
         );
 
-        BiomePlacement.addOverworld(ASPEN_GROVE, aspenParameters);
+//        BiomePlacement.addOverworld(ASPEN_GROVE, aspenParameters);
     }
 }

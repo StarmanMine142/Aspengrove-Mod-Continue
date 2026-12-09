@@ -5,6 +5,7 @@ import starman.aspengrove.classes.*;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.registries.DeferredClientRegister;
 import net.neoforged.bus.api.*;
 import net.neoforged.neoforge.client.event.*;
 
@@ -32,9 +33,12 @@ public class AspenGroveClient {
     public static final ModelLayerLocation ASPEN_CHEST_BOAT_LAYER =
             new ModelLayerLocation(Identifier.fromNamespaceAndPath(AspenGrove.MOD_ID, "chest_boat/aspen"), "main");
 
+    private static final DeferredClientRegister.EntityRenderers ENTITY_RENDERERS =
+            new DeferredClientRegister.EntityRenderers(AspenGrove.MOD_ID);
+
     public AspenGroveClient(IEventBus modEventBus) {
+        ENTITY_RENDERERS.register(modEventBus);
         modEventBus.addListener(this::registerLayerDefinitions);
-        modEventBus.addListener(this::registerRenderers);
     }
 
     public void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -42,10 +46,10 @@ public class AspenGroveClient {
         event.registerLayerDefinition(ASPEN_CHEST_BOAT_LAYER, BoatModel::createChestBoatModel);
     }
 
-    public void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(AspenGroveEntities.ASPEN_BOAT.get(),
+    static {
+        ENTITY_RENDERERS.registerRenderer(AspenGroveEntities.ASPEN_BOAT,
                 context -> new AspenBoatRenderer(context, ASPEN_BOAT_LAYER));
-        event.registerEntityRenderer(AspenGroveEntities.ASPEN_CHEST_BOAT.get(),
+        ENTITY_RENDERERS.registerRenderer(AspenGroveEntities.ASPEN_CHEST_BOAT,
                 context -> new AspenBoatRenderer(context, ASPEN_CHEST_BOAT_LAYER));
     }
 }
