@@ -1,0 +1,22 @@
+{
+  "replacements": [
+    {
+      "dimension": "minecraft:overworld",
+      "target": "minecraft:forest",
+      "biome": "aspengrove:aspen_grove",
+      "proportion": 0.27
+    },
+    {
+      "dimension": "minecraft:overworld",
+      "target": "minecraft:birch_forest",
+      "biome": "aspengrove:aspen_grove",
+      "proportion": 0.27
+    },
+    {
+      "dimension": "minecraft:overworld",
+      "target": "minecraft:taiga",
+      "biome": "aspengrove:aspen_grove",
+      "proportion": 0.27
+    }
+  ]
+}

@@ -8,7 +8,6 @@ import org.slf4j.*;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 
 @Mod(AspenGrove.MOD_ID)
@@ -25,17 +24,9 @@ public class AspenGrove {
         AspenGroveWoodTypes.initialize();
         AspenGroveTreeGrowers.initialize();
 
-        modEventBus.addListener(this::commonSetup);
-
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             new AspenGroveClient(modEventBus);
         }
-    }
-
-    private void commonSetup(final FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> {
-            AspenGroveBiomes.initialize();
-            LOGGER.info("Aspen Grove Initialized!");
-        });
+        LOGGER.info("Aspen Grove Initialized!");
     }
 }

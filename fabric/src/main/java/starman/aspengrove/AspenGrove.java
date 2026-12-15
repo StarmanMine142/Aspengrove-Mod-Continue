@@ -20,7 +20,6 @@ public class AspenGrove implements ModInitializer {
         AspenGroveEntities.initialize();
         AspenGroveItems.initialize();
         AspenGroveRegisters.initialize();
-        AspenGroveBiomes.initialize();
 
         LOGGER.info("Aspen Grove Initialized!");
     }
